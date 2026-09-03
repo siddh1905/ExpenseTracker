@@ -11,8 +11,7 @@ public class Expense {
 
 
 
-    public Expense(int id, double amount, String category, String description, LocalDate expenseDate) {
-    this.id = id;
+    public Expense(double amount, String category, String description, LocalDate expenseDate) {
     this.amount = amount;
     this.category = category;
     this.description = description;
