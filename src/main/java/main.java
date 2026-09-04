@@ -1,4 +1,4 @@
-import java.time.LocalDate;
+import java.util.List;
 
 import dao.ExpenseDAO;
 import model.Expense;
@@ -9,26 +9,27 @@ public class main {
 
         try {
 
-            Expense expense = new Expense(
-                250.50,
-                "Food",
-                "Dinner",
-                LocalDate.now()
-            );
-
             ExpenseDAO dao = new ExpenseDAO();
 
-            dao.addExpense(expense);
+            List<Expense> expenses = dao.getAllExpenses();
 
-            System.out.println("Expense added successfully!");
+            System.out.println("----- All Expenses -----");
+
+            for (Expense expense : expenses) {
+
+                System.out.println(
+                    "ID: " + expense.getId()
+                    + " | Amount: ₹" + expense.getAmount()
+                    + " | Category: " + expense.getCategory()
+                    + " | Description: " + expense.getDescription()
+                    + " | Date: " + expense.getExpenseDate()
+                );
+            }
 
         } catch (Exception e) {
 
-            System.out.println("Failed to add expense.");
+            System.out.println("Failed to fetch expenses.");
             e.printStackTrace();
-
         }
-
     }
-
 }

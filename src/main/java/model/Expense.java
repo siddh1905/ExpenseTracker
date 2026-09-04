@@ -18,6 +18,14 @@ public class Expense {
     this.expenseDate = expenseDate;
     }
 
+    public Expense(int id, double amount, String category,
+               String description, LocalDate expenseDate) {
+    this.id = id;
+    this.amount = amount;
+    this.category = category;
+    this.description = description;
+    this.expenseDate = expenseDate;
+    }
     
     public int getId() {
     return id;

@@ -1,8 +1,11 @@
 package dao;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import model.Expense;
 import util.DatabaseConnection;
@@ -25,5 +28,42 @@ public class ExpenseDAO {
 
             statement.executeUpdate();
         }
+    }
+
+    public List<Expense> getAllExpenses() throws SQLException {
+
+        String sql = "SELECT * FROM EXPENSE";
+
+        List<Expense> expenses = new ArrayList<>();
+
+        try (
+            Connection connection = DatabaseConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery()
+        ) {
+
+            while (resultSet.next()) {
+
+                int id = resultSet.getInt("ID");
+                double amount = resultSet.getDouble("AMMOUNT");
+                String category = resultSet.getString("CATEGORY");
+                String description = resultSet.getString("DESCRIPTION");
+
+                java.time.LocalDate expenseDate =
+                        resultSet.getDate("EXPENSE_DATE").toLocalDate();
+
+                Expense expense = new Expense(
+                    id,
+                    amount,
+                    category,
+                    description,
+                    expenseDate
+                );
+
+                expenses.add(expense);
+            }
+        }
+
+        return expenses;
     }
 }
