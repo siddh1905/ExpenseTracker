@@ -66,4 +66,20 @@ public class ExpenseDAO {
 
         return expenses;
     }
+   public boolean deleteExpense(int id) throws SQLException {
+
+    String sql = "DELETE FROM EXPENSE WHERE ID = ?";
+
+    try (
+        Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)
+    ) {
+
+        statement.setInt(1, id);
+
+        int rowsAffected = statement.executeUpdate();
+
+        return rowsAffected > 0;
+    }
+}
 }
