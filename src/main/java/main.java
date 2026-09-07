@@ -21,7 +21,8 @@ public class main {
             System.out.println("1. Add Expense");
             System.out.println("2. View All Expenses");
             System.out.println("3. Delete Expense");
-            System.out.println("4. Exit");
+            System.out.println("4. Update Expense");
+            System.out.println("5. Exit");
             System.out.print("Enter your choice: ");
 
             int choice = scanner.nextInt();
@@ -63,6 +64,7 @@ public class main {
                         if (expenses.isEmpty()) {
                             System.out.println("No expenses found.");
                         } else {
+
                             for (Expense exp : expenses) {
 
                                 System.out.println(
@@ -78,9 +80,9 @@ public class main {
 
                     case 3:
                         System.out.print("Enter expense ID to delete: ");
-                        int id = scanner.nextInt();
+                        int deleteId = scanner.nextInt();
 
-                        boolean deleted = dao.deleteExpense(id);
+                        boolean deleted = dao.deleteExpense(deleteId);
 
                         if (deleted) {
                             System.out.println("Expense deleted successfully!");
@@ -90,6 +92,35 @@ public class main {
                         break;
 
                     case 4:
+                        System.out.print("Enter expense ID to update: ");
+                        int updateId = scanner.nextInt();
+                        scanner.nextLine();
+
+                        System.out.print("Enter new amount: ");
+                        double newAmount = scanner.nextDouble();
+                        scanner.nextLine();
+
+                        System.out.print("Enter new category: ");
+                        String newCategory = scanner.nextLine();
+
+                        System.out.print("Enter new description: ");
+                        String newDescription = scanner.nextLine();
+
+                        boolean updated = dao.updateExpense(
+                            updateId,
+                            newAmount,
+                            newCategory,
+                            newDescription
+                        );
+
+                        if (updated) {
+                            System.out.println("Expense updated successfully!");
+                        } else {
+                            System.out.println("Expense ID not found.");
+                        }
+                        break;
+
+                    case 5:
                         running = false;
                         System.out.println("Thank you for using Expense Tracker!");
                         break;

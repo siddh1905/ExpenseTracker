@@ -81,5 +81,28 @@ public class ExpenseDAO {
 
         return rowsAffected > 0;
     }
-}
+    }
+    public boolean updateExpense(
+        int id,
+        double amount,
+        String category,
+        String description) throws SQLException {
+
+     String sql = "UPDATE EXPENSE SET AMMOUNT = ?, CATEGORY = ?, DESCRIPTION = ? WHERE ID = ?";
+
+    try (
+        Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)
+    ) {
+
+        statement.setDouble(1, amount);
+        statement.setString(2, category);
+        statement.setString(3, description);
+        statement.setInt(4, id);
+
+        int rowsAffected = statement.executeUpdate();
+
+        return rowsAffected > 0;
+     }
+    }
 }
